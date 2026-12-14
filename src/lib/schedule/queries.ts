@@ -1,4 +1,4 @@
-import { createServiceRoleClient } from "@/utils/supabase/service";
+import { createServiceRoleClient } from "@/lib/supabase/service";
 import { Slot,ScheduleSlotRow} from "./types";
 
 

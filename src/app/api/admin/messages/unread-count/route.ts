@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/utils/supabase/adminGuard";
+import { requireAdmin } from "@/lib/supabase/adminGuard";
 import { getUnreadContactCount } from "@/lib/contact/queries";
 
 export const dynamic = "force-dynamic";

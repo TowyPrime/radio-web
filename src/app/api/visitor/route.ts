@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { createServiceRoleClient } from "@/utils/supabase/service";
-import { VISITOR_COOKIE_NAME } from "@/utils/supabase/service";
+import { createServiceRoleClient } from "@/lib/supabase/service";
+import { VISITOR_COOKIE_NAME } from "@/lib/supabase/service";
 
 export async function POST(request: Request) {
   try {

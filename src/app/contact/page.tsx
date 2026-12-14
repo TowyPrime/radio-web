@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { IconType } from "react-icons";
 import { SiFacebook, SiSpotify, SiYoutube } from "react-icons/si";
-import ContactForm from "@/components/ContactForm";
+import ContactForm from "@/components/contact/ContactForm";
 import { SOCIAL_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {

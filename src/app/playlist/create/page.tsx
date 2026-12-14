@@ -1,4 +1,4 @@
-import PlaylistManager from "@/components/PlaylistManager";
+import PlaylistManager from "@/components/admin/PlaylistManager";
 import { TrackRecord } from "@/services/audioService/types";
 import { getTracks } from "@/services/audioService/tracks";
 

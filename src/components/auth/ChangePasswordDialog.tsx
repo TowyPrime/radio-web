@@ -7,45 +7,81 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { X } from "lucide-react";
-import { notify } from "./toast";
-import { AuthService } from "@/services/authService";
-
-interface LoginDialogProps {
+import { notify } from "@/lib/toast";
+import { createClient } from "@/lib/supabase/client";
+interface ChangePasswordDialogProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export function LoginDialog({ isOpen, onClose }: LoginDialogProps) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+export default function ChangePasswordDialog({
+  isOpen,
+  onClose,
+}: ChangePasswordDialogProps) {
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const router = useRouter();
 
-  if (!isOpen) return null; // Si está cerrado, no renderiza nada en el DOM
+  if (!isOpen) return null;
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setErrorMessage(null);
     setSuccessMessage(null);
 
-    try {
-      await AuthService.signInWithEmail(email, password);
-      onClose();
-      notify.success("¡Inicio de sesión exitoso!");
+    // 1. Validar que coincidan
+    if (newPassword !== confirmPassword) {
+      const msg = "Las contraseñas no coinciden.";
+      setErrorMessage(msg);
+      notify.error(msg);
+      setLoading(false);
+      return;
+    }
 
-      setEmail("");
-      setPassword("");
+    // 2. Validar requerimientos de seguridad por Regex
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!\%*?&]{8,}$/;
+    if (!passwordRegex.test(newPassword)) {
+      const msg = "La contraseña debe tener al menos 8 caracteres, una mayúscula, un número y un carácter especial.";
+      setErrorMessage(msg);
+      notify.error(msg);
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const supabase = await createClient();
+
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (error) {
+        setErrorMessage(error.message);
+        notify.error(`Error al cambiar la contraseña: ${error.message}`);
+        setLoading(false);
+        return;
+      }
+
+      const successText = "Contraseña cambiada con éxito";
+      setSuccessMessage(successText);
+      notify.success(successText);
 
       setTimeout(() => {
-        router.push("/profile");
-      }, 1000);
-    } catch {
-      notify.error(
-        "Error al iniciar sesión, comprueba tu correo o tu contraseña",
-      );
+        setNewPassword("");
+        setConfirmPassword("");
+        onClose();
+        router.refresh();
+      }, 1500);
+
+    } catch (error: unknown) {
+      console.error("Error al cambiar la contraseña: ", error);
+      const msg = error instanceof Error ? error.message : "Error desconocido";
+      setErrorMessage(msg);
+      notify.error(`Error al cambiar la contraseña: ${msg}`);
     } finally {
       setLoading(false);
     }
@@ -59,7 +95,7 @@ export function LoginDialog({ isOpen, onClose }: LoginDialogProps) {
         onClick={onClose}
       />
 
-      {/* Contenido del Modal por encima de todo (z-50) */}
+      {/* Contenido del Modal */}
       <div className="relative w-full max-w-sm bg-ink-950 border border-ink-800 text-white rounded-xl shadow-2xl p-6 z-10 my-auto animate-in fade-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
@@ -68,32 +104,17 @@ export function LoginDialog({ isOpen, onClose }: LoginDialogProps) {
           <X className="w-5 h-5" />
         </button>
 
-        <form onSubmit={handleLogin}>
+        <form onSubmit={handleChangePassword}>
           <div className="mb-4">
             <h2 className="text-xl font-bold text-white">
-              Bienvenido de nuevo
+              Cambiar contraseña
             </h2>
             <p className="text-sm text-ink-400 mt-1">
-              Ingresa tus credenciales para acceder a tu cuenta.
+              Ingresa tu nueva contraseña.
             </p>
           </div>
 
           <FieldGroup className="py-2 space-y-3">
-            <Field>
-              <Label htmlFor="email" className="text-ink-300 text-sm">
-                Correo electrónico
-              </Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="tu@correo.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="bg-ink-900 border-ink-800 text-white placeholder:text-ink-500 focus-visible:ring-brand-400"
-              />
-            </Field>
             <Field>
               <Label htmlFor="password" className="text-ink-300 text-sm">
                 Contraseña
@@ -103,8 +124,23 @@ export function LoginDialog({ isOpen, onClose }: LoginDialogProps) {
                 name="password"
                 type="password"
                 placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                required
+                className="bg-ink-900 border-ink-800 text-white placeholder:text-ink-500 focus-visible:ring-brand-400"
+              />
+            </Field>
+            <Field>
+              <Label htmlFor="confirmPassword" className="text-ink-300 text-sm">
+                Confirmar contraseña
+              </Label>
+              <Input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                placeholder="••••••••"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
                 required
                 className="bg-ink-900 border-ink-800 text-white placeholder:text-ink-500 focus-visible:ring-brand-400"
               />
@@ -142,10 +178,10 @@ export function LoginDialog({ isOpen, onClose }: LoginDialogProps) {
                 {loading ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Entrando...</span>
+                    <span>Cambiando...</span>
                   </>
                 ) : (
-                  <span>Entrar</span>
+                  <span>Cambiar contraseña</span>
                 )}
               </Button>
             </div>

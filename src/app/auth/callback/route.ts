@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/utils/supabase/server';
+import { createClient } from '@/lib/supabase/server';
 
 // Solo se aceptan rutas internas ("/algo"). Evita redirecciones a otros dominios
 // como "@evil.com" o "//evil.com" a través del parámetro `next`.

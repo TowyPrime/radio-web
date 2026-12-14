@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { NewsCategory } from "./constants";
 import { NewsRecord, NewsSummary } from "./types";
-import { createClient } from "@/utils/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 
 
 

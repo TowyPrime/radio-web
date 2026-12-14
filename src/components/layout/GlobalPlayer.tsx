@@ -9,8 +9,8 @@ import {
   Pause,
   Play,
 } from "lucide-react";
-import MarqueeText from "@/components/MarqueeText";
-import { useAudio } from "../context/AudioContext";
+import MarqueeText from "@/components/layout/MarqueeText";
+import { useAudio } from "@/context/AudioContext";
 import { useDraggablePosition } from "@/hooks/useDraggablePosition";
 import { STATION_TIME_ZONE } from "@/lib/schedule/constants";
 

@@ -7,7 +7,7 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { X } from "lucide-react";
-import { notify } from "./toast";
+import { notify } from "@/lib/toast";
 
 export function VisitorNicknameDialog() {
   const { isDialogOpen, resolveVisitor, cancelVisitor } = useVisitor();

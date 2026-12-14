@@ -3,7 +3,7 @@
 import { NewsRecord } from "@/lib/news/types";
 import { useState } from "react";
 import Image from "next/image";
-import NewsEditor from "@/components/NewsEditor";
+import NewsEditor from "@/components/admin/NewsEditor";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,9 +16,9 @@ import {
   NEWS_BUCKET_NAME,
 } from "@/lib/news/constants";
 import { ALLOWED_IMAGE_TYPES } from "@/lib/news/constants";
-import { notify } from "./toast";
-import { AppError } from "@/data/AppError";
-import { createClient } from "@/utils/supabase/client";
+import { notify } from "@/lib/toast";
+import { AppError } from "@/lib/AppError";
+import { createClient } from "@/lib/supabase/client";
 
 interface NewsManagerProps {
   initialNews: NewsRecord[];

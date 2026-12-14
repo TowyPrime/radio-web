@@ -5,13 +5,13 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { createClient } from '@/utils/supabase/client';
+import { createClient } from '@/lib/supabase/client';
 import { userService } from '@/services/userService';
 import { AuthService } from '@/services/authService';
 import { useRouter } from 'next/navigation';
-import { notify } from '@/components/toast';
-import { LoginDialog } from '@/components/LoginDialog';
-import ChangePasswordDialog from '@/components/ChangePasswordDialog';
+import { notify } from '@/lib/toast';
+import { LoginDialog } from '@/components/auth/LoginDialog';
+import ChangePasswordDialog from '@/components/auth/ChangePasswordDialog';
 
 export default function ProfilePage() {
   const supabase = createClient();

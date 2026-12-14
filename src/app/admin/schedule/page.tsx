@@ -1,5 +1,5 @@
-import ScheduleManager from "@/components/ScheduleManager";
-import ScheduleReminder from "@/components/ScheduleReminder";
+import ScheduleManager from "@/components/admin/ScheduleManager";
+import ScheduleReminder from "@/components/live/ScheduleReminder";
 import { getUpcomingSlots } from "@/lib/schedule/queries";
 import { Slot } from "@/lib/schedule/types";
 

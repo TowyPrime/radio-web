@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { createServiceRoleClient } from "@/utils/supabase/service";
+import { createServiceRoleClient } from "@/lib/supabase/service";
 
-import { requireAdmin } from "@/utils/supabase/adminGuard";
+import { requireAdmin } from "@/lib/supabase/adminGuard";
 
 export async function POST(request: Request) {
   try {

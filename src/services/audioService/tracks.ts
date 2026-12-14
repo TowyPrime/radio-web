@@ -1,4 +1,4 @@
-import { createClient } from "@/utils/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 import { TrackRecord } from "./types";
 
 //Obtener canciones desde tabla tracks de Supabase

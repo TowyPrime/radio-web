@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createServiceRoleClient } from "@/utils/supabase/service";
-import { requireAdmin } from "@/utils/supabase/adminGuard";
+import { createServiceRoleClient } from "@/lib/supabase/service";
+import { requireAdmin } from "@/lib/supabase/adminGuard";
 import { NEWS_BUCKET_NAME, NEWS_LIMITS } from "@/lib/news/constants";
 import { parseNewsInput } from "@/lib/news/validate";
 

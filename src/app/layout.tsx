@@ -1,10 +1,10 @@
-import { createClient } from "@/utils/supabase/server";
-import { getCurrentVisitor } from "@/utils/supabase/service";
-import Navbar from "@/components/Navbar";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentVisitor } from "@/lib/supabase/service";
+import Navbar from "@/components/layout/Navbar";
 import { AudioProvider } from "@/context/AudioContext";
 import { VisitorProvider } from "@/context/VisitorContext";
-import GlobalPlayer from "@/components/GlobalPlayer";
-import { VisitorNicknameDialog } from "@/components/VisitorNicknameDialog";
+import GlobalPlayer from "@/components/layout/GlobalPlayer";
+import { VisitorNicknameDialog } from "@/components/chat/VisitorNicknameDialog";
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";

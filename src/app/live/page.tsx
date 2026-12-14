@@ -1,10 +1,10 @@
-import ChatPanel from "@/components/ChatPanel";
+import ChatPanel from "@/components/chat/ChatPanel";
 import { getUpcomingSlots } from "@/lib/schedule/queries";
 import { Slot } from "@/lib/schedule/types";
 import { STATION_TIME_ZONE } from "@/lib/schedule/constants";
-import AutoRefresh from "@/components/AutoRefresh";
-import Countdown from "@/components/Countdown";
-import LiveEmbed from "@/components/LiveEmbed";
+import AutoRefresh from "@/components/layout/AutoRefresh";
+import Countdown from "@/components/live/Countdown";
+import LiveEmbed from "@/components/live/LiveEmbed";
 import { getLiveStatus, getYoutubeEmbedUrl } from "@/lib/live/youtube";
 import type { LiveStatus } from "@/lib/live/types";
 

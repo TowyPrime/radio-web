@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# variables de entorno
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -40,6 +41,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-README.md
-db_password.kts.txt
-
+# supabase CLI
+/supabase/.temp/

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createServiceRoleClient } from "@/utils/supabase/service";
-import { requireAdmin } from "@/utils/supabase/adminGuard";
+import { createServiceRoleClient } from "@/lib/supabase/service";
+import { requireAdmin } from "@/lib/supabase/adminGuard";
 import { UUID_REGEX, MAX_TRACKS_PER_PLAYLIST } from "@/lib/tracks/constants";
 import { PlaylistTrackRow, PlaylistTrack } from "@/services/audioService/types";
 import { isPlaylistOnAir } from "@/lib/schedule/server";

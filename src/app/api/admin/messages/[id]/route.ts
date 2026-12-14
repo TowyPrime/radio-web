@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createServiceRoleClient } from "@/utils/supabase/service";
-import { requireAdmin } from "@/utils/supabase/adminGuard";
+import { createServiceRoleClient } from "@/lib/supabase/service";
+import { requireAdmin } from "@/lib/supabase/adminGuard";
 import { UUID_REGEX } from "@/lib/tracks/constants";
 
 export const dynamic = "force-dynamic";

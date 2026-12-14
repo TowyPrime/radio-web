@@ -4,7 +4,7 @@ import { NewsSummary } from "@/lib/news/types";
 import { getNewsSummaries } from "@/lib/news/queries";
 import { isNewsCategory } from "@/lib/news/constants";
 import { STATION_TIME_ZONE } from "@/lib/schedule/constants";
-import NewsCategoryFilter from "@/components/NewsCategoryFilter";
+import NewsCategoryFilter from "@/components/news/NewsCategoryFilter";
 
 interface HomeProps {
   searchParams: Promise<{ categoria?: string | string[] }>;

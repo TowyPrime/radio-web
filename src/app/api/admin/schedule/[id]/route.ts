@@ -1,6 +1,6 @@
 import { UUID_REGEX } from "@/lib/tracks/constants";
-import { requireAdmin } from "@/utils/supabase/adminGuard";
-import { createServiceRoleClient } from "@/utils/supabase/service";
+import { requireAdmin } from "@/lib/supabase/adminGuard";
+import { createServiceRoleClient } from "@/lib/supabase/service";
 import { NextResponse } from "next/server";
 
 export async function DELETE(

@@ -1,4 +1,4 @@
-import ChatPanel from '@/components/ChatPanel';
+import ChatPanel from '@/components/chat/ChatPanel';
 
 export default function ChatPage() {
   return (

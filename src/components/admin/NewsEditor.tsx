@@ -3,7 +3,7 @@
 import React from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { notify } from "./toast";
+import { notify } from "@/lib/toast";
 interface NewsEditorProps {
   value: string;
   onChange: (html: string) => void;

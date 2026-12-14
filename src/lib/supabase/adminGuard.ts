@@ -1,6 +1,6 @@
 import { User } from "@supabase/supabase-js";
-import { createServiceRoleClient } from "./service";
-import { createClient } from "./server";
+import { createServiceRoleClient } from "@/lib/supabase/service";
+import { createClient } from "@/lib/supabase/server";
 
 type AdminResult =
   | { ok: true; user: User }

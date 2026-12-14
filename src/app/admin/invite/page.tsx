@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { notify } from "@/components/toast";
+import { notify } from "@/lib/toast";
 
 export default function InvitePage() {
   const [email, setEmail] = useState("");

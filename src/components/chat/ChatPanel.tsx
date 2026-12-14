@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Send, Users } from "lucide-react";
 import { ChatMessage } from "@/lib/chat/types";
 import { useVisitor } from "@/context/VisitorContext";
-import { createClient } from "@/utils/supabase/client";
-import { notify } from "./toast";
+import { createClient } from "@/lib/supabase/client";
+import { notify } from "@/lib/toast";
 
 interface ChatPanelProps {
   className?: string;

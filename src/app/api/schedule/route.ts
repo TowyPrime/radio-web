@@ -4,7 +4,7 @@ import {
   BroadcastTrack,
   BroadcastState,
 } from "@/services/audioService/types";
-import { createServiceRoleClient } from "@/utils/supabase/service";
+import { createServiceRoleClient } from "@/lib/supabase/service";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";

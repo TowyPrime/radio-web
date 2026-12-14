@@ -1,5 +1,5 @@
 import { TrackRecord } from "@/services/audioService/types";
-import MusicManager from "@/components/MusicManager";
+import MusicManager from "@/components/admin/MusicManager";
 import { getTracks } from "@/services/audioService/tracks";
 
 // Lee datos con la sesión (cookies): siempre se genera en cada petición

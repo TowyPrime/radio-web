@@ -1,4 +1,4 @@
-import NewsManager from "@/components/NewsManager";
+import NewsManager from "@/components/admin/NewsManager";
 import { getNews } from "@/lib/news/queries";
 import { NewsRecord } from "@/lib/news/types";
 

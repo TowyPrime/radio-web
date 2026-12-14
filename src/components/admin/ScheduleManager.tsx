@@ -2,8 +2,8 @@
 
 import { Playlist } from "@/services/audioService/types";
 import { useCallback, useEffect, useState } from "react";
-import { notify } from "./toast";
-import { AppError } from "@/data/AppError";
+import { notify } from "@/lib/toast";
+import { AppError } from "@/lib/AppError";
 import { Slot } from "@/lib/schedule/types";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";

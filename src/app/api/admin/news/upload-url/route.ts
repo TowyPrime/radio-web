@@ -1,6 +1,6 @@
 import { ALLOWED_IMAGE_TYPES, NEWS_BUCKET_NAME } from "@/lib/news/constants";
-import { requireAdmin } from "@/utils/supabase/adminGuard";
-import { createServiceRoleClient } from "@/utils/supabase/service";
+import { requireAdmin } from "@/lib/supabase/adminGuard";
+import { createServiceRoleClient } from "@/lib/supabase/service";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {

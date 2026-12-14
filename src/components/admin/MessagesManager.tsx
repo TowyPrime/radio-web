@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Mail, MailOpen, Reply, Trash2 } from "lucide-react";
-import { notify } from "@/components/toast";
-import { AppError } from "@/data/AppError";
+import { notify } from "@/lib/toast";
+import { AppError } from "@/lib/AppError";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { CONTACT_MESSAGES_CHANGED_EVENT } from "@/lib/contact/constants";
 import type { ContactMessage } from "@/lib/contact/types";

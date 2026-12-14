@@ -1,4 +1,4 @@
-import { createServiceRoleClient } from "@/utils/supabase/service";
+import { createServiceRoleClient } from "@/lib/supabase/service";
 import type { ContactMessage } from "./types";
 
 const MAX_MESSAGES_LISTED = 200;

@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
-import { createServiceRoleClient } from "@/utils/supabase/service";
+import { createServiceRoleClient } from "@/lib/supabase/service";
 import {
   CONTACT_HONEYPOT_FIELD,
   CONTACT_RATE_LIMIT,

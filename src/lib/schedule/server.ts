@@ -1,4 +1,4 @@
-import { createServiceRoleClient } from "@/utils/supabase/service";
+import { createServiceRoleClient } from "@/lib/supabase/service";
 
 export async function isPlaylistOnAir(playlistId: string): Promise<boolean> {
   const supabase = createServiceRoleClient();

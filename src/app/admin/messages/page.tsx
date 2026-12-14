@@ -1,4 +1,4 @@
-import MessagesManager from "@/components/MessagesManager";
+import MessagesManager from "@/components/admin/MessagesManager";
 import { getContactMessages } from "@/lib/contact/queries";
 import type { ContactMessage } from "@/lib/contact/types";
 

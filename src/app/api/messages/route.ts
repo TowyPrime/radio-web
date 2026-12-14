@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { getCurrentVisitor } from "@/utils/supabase/service";
-import { createServiceRoleClient } from "@/utils/supabase/service";
+import { getCurrentVisitor } from "@/lib/supabase/service";
+import { createServiceRoleClient } from "@/lib/supabase/service";
 
 export async function POST(request: Request) {
   try {

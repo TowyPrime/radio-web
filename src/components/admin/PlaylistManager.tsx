@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { notify } from "./toast";
-import { AppError } from "@/data/AppError";
+import { notify } from "@/lib/toast";
+import { AppError } from "@/lib/AppError";
 import {
   Playlist,
   TrackRecord,

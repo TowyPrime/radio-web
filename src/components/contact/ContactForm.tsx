@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
-import { notify } from "@/components/toast";
-import { AppError } from "@/data/AppError";
+import { notify } from "@/lib/toast";
+import { AppError } from "@/lib/AppError";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

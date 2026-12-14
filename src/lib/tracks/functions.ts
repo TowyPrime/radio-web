@@ -1,4 +1,4 @@
-import { AppError } from "@/data/AppError";
+import { AppError } from "@/lib/AppError";
 
  
 

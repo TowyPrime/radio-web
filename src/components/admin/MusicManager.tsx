@@ -2,11 +2,11 @@
 
 import { useRef, useState } from "react";
 import { Music, UploadCloud, Trash2 } from "lucide-react";
-import { notify } from "@/components/toast";
+import { notify } from "@/lib/toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { type TrackRecord } from "@/services/audioService/types";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/lib/supabase/client";
 import {
   ALLOWED_FILE_TYPES,
   BUCKET_NAME,
@@ -16,7 +16,7 @@ import {
   getAudioDuration,
   convertSecondsInMinutes,
 } from "@/lib/tracks/functions";
-import { AppError } from "@/data/AppError";
+import { AppError } from "@/lib/AppError";
 
 interface MusicManagerProps {
   initialTracks: TrackRecord[];
