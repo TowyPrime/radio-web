@@ -57,25 +57,3 @@ src/
 supabase/         Scripts SQL de las tablas principales
 ```
 
-## Cómo ejecutarlo
-
-Necesitas Node.js 20.9 o superior y un proyecto de Supabase.
-
-```bash
-npm install
-cp .env.example .env   # completa los valores
-npm run dev
-```
-
-La aplicación queda en `http://localhost:3000`.
-
-Los scripts de [`supabase/`](supabase) crean las tablas principales; no incluyen
-todavía el esquema completo (perfiles, visitantes ni los buckets de Storage).
-
-## Comprobaciones
-
-```bash
-npx tsc --noEmit
-npm run lint
-npm run build
-```
