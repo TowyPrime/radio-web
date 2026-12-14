@@ -57,3 +57,17 @@ src/
 supabase/         Scripts SQL de las tablas principales
 ```
 
+## Capturas
+```
+<img width="300" height="600" alt="image" src="https://github.com/user-attachments/assets/c36e13da-6260-41ad-9583-da248b24906e" />
+<img width="300" height="600" alt="image" src="https://github.com/user-attachments/assets/51973e60-0c27-4aed-a9cf-7b80ff655ea1" />
+<img width="300" height="600" alt="image" src="https://github.com/user-attachments/assets/fb3b2507-e259-40c3-b004-74347c4fb2e8" />
+<img width="300" height="600" alt="image" src="https://github.com/user-attachments/assets/79749796-13eb-457e-9870-f5b7607421db" />
+
+
+
+
+
+```
+
+
